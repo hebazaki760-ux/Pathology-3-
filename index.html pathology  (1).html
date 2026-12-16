@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Work is Pathology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--teal:#0e7490;--tl:#22d3ee;--red:#ef4444;--green:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;overflow-x:hidden;padding-bottom:80px}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.18;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(30px,40px) scale(1.08)}}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:9;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,116,144,.3);padding:10px 12px}
+.in{max-width:860px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill,.hbtn{padding:5px 12px;border-radius:20px;font-size:.8em;font-weight:600;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.2)}
+#sC{color:#6ee7b7;border-color:var(--green)}#sW{color:#fca5a5;border-color:var(--red)}#sP{color:#fcd34d;border-color:#f59e0b}#sT{color:#67e8f9}
+.hb{margin-inline-start:auto;display:flex;gap:6px}
+.prog{flex-basis:100%;background:rgba(255,255,255,.1);border-radius:8px;height:5px;overflow:hidden}
+#fill{background:linear-gradient(90deg,var(--teal),var(--tl));height:100%;width:0;transition:width .5s}
+#start{position:relative;max-width:700px;margin:40px auto 0;padding:20px}
+.card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(14,116,144,.4);border-radius:24px;padding:36px 22px;box-shadow:0 40px 80px rgba(0,0,0,.5);text-align:center}
+.icon{font-size:3.5em;filter:drop-shadow(0 0 20px rgba(34,211,238,.6))}
+h1,h2,.name,.big{font-family:'Playfair Display',serif;font-weight:900}
+h1{font-size:1.9em;color:#fff;margin:10px 0 6px}
+.sub{color:var(--tl);font-size:.95em;opacity:.85}
+.by{color:#94a3b8;font-size:.85em;letter-spacing:.2em;margin:12px 0 24px}
+.name{font-size:2em;letter-spacing:0;margin-inline-start:10px;background:linear-gradient(135deg,#fff,#22d3ee 60%,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;margin-bottom:10px;cursor:pointer;text-align:right}
+.tg input{width:22px;height:22px;accent-color:var(--tl)}
+.info{color:#94a3b8;margin:18px 0}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.05em;font-weight:700;margin-top:10px}
+.btn.red{background:linear-gradient(135deg,#dc2626,#ef4444)}.btn.gray{background:#f1f5f9;color:#475569}.btn.locked{opacity:.55}
+#resume{color:#fde68a}
+#quiz{display:none;padding-top:105px;position:relative}
+.q{max-width:860px;margin:16px auto;padding:20px 16px;background:#fff;border-radius:20px;border-left:5px solid rgba(14,116,144,.3);scroll-margin-top:110px}
+.q.ok{border-left-color:var(--green)}.q.no{border-left-color:var(--red)}
+.num{display:inline-block;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;border-radius:18px;padding:7px 13px;font-weight:700;font-size:.85em}
+.qt{font-weight:600;color:#0f172a;line-height:1.6;margin:12px 0 16px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;margin-top:9px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;color:#334155;font-size:.95em;text-align:left}
+.opt b{width:28px;height:28px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;flex-shrink:0;font-size:.8em}
+.opt.ok,.rev.ok{border-color:var(--green);background:#f0fdf4;color:#065f46}
+.opt.no,.rev.no{border-color:var(--red);background:#fef2f2;color:#7f1d1d}
+.opt.ok b{background:var(--green);color:#fff}.opt.no b{background:var(--red);color:#fff}
+.fb{margin-top:12px;padding:12px;border-radius:12px;background:#ecfeff;color:#155e75;line-height:1.8;font-size:.9em;text-align:right}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px;text-align:center;color:#fde68a}
+.chip{margin:4px;padding:5px 12px;border-radius:14px;border:1px solid #f59e0b;background:rgba(245,158,11,.15);color:#fde68a}
+#res{display:none;max-width:860px;margin:24px auto;padding:28px 16px;background:#fff;border-radius:24px;text-align:center;color:#475569}
+.ring{width:160px;height:160px;border-radius:50%;margin:20px auto;display:grid;place-items:center}
+.big{background:#fff;width:134px;height:134px;border-radius:50%;display:grid;place-items:center;font-size:2.2em;color:var(--navy)}
+.rev{padding:14px;border-radius:12px;border-left:4px solid;margin-top:10px;text-align:left;font-size:.9em;line-height:1.7}
+#map{position:fixed;inset:0;background:rgba(5,10,25,.75);z-index:12;display:none;align-items:flex-end}
+#sheet{background:#0f1f3a;border-radius:20px 20px 0 0;width:100%;max-width:860px;margin:auto auto 0;max-height:80vh;overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:42px;border-radius:10px;border:1.5px solid #ffffff33;background:#ffffff10;color:#cbd5e1;font-weight:700}
+.cell.ok{background:#10b98140;border-color:var(--green)}.cell.no{background:#ef444440;border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="orb" style="width:500px;height:500px;background:#0e7490;top:-100px;left:-100px"></div><div class="orb" style="width:400px;height:400px;background:#0f766e;top:40%;right:-80px"></div>
+<div class="sticky" id="bar" hidden><div class="in"><span class="pill" id="sN"></span><span class="pill" id="sC"></span><span class="pill" id="sW"></span><span class="pill" id="sP"></span><span class="pill" id="sT"></span><span class="hb"><button class="hbtn" id="mapB" aria-label="خريطة الأسئلة">🗺</button><button class="hbtn" id="homeB" aria-label="الرئيسية">🏠</button></span><div class="prog"><div id="fill"></div></div></div></div>
+<div id="start"><div class="card">
+<div class="icon">🔬</div><h1>My Work is Pathology</h1>
+<p class="sub">Histopathology Techniques: from Specimen to Stained Slide</p>
+<p class="by">BY<span class="name">Heba Zaki</span></p>
+<div id="resume"></div>
+<label class="tg"><span>🔀 لخبطة ترتيب الأسئلة</span><input type="checkbox" id="shQ"></label>
+<label class="tg"><span>🔁 لخبطة الاختيارات</span><input type="checkbox" id="shO"></label>
+<p class="info">عدد الأسئلة: <span id="count"></span></p>
+<button class="btn" id="startB">ابدأ الاختبار ▶</button>
+</div></div>
+<div id="map"><div id="sheet"></div></div>
+<div id="quiz"><div id="cards"></div><div class="wrap" id="sub"><div id="un" dir="rtl"></div><button class="btn" id="subB">عرض النتيجة</button></div><div id="res"></div></div>
+<script>
+const ALL = [
+{"cat":"mcq","n":1,"q":"The word pathology comes from 'pathos' and 'logos', which mean respectively:","opts":["Disease and tissue","Suffering and study","Cell and study","Death and tissue"],"c":1,"exp":"Pathos = المعاناة (suffering)، و logos = الدراسة (study). الـ Pathology هو الدراسة العلمية لتركيب ووظيفة الجسم في حالة المرض."},
+{"cat":"mcq","n":2,"q":"The science concerned with the MICROSCOPIC tissue changes characteristic of a disease is:","opts":["Cytopathology","Gross pathology","Histopathology","Morphology"],"c":2,"exp":"الـ Histopathology = تغيرات الأنسجة تحت الـ microscope. أما الـ Cytopathology فيتعامل مع التغيرات على مستوى الخلية."},
+{"cat":"mcq","n":3,"q":"Loss of the surface covering epithelium is called:","opts":["Nodule","Ulcer","Cavity","Cyst"],"c":1,"exp":"الـ Ulcer = فقدان الـ surface epithelium. الـ Nodule = كتلة صغيرة مستديرة محددة. الـ Cavity = فراغ مغلق مملوء بمحتوى ومفصول بجدار."},
+{"cat":"mcq","n":4,"q":"A small, rounded, irregular, distinct lump is called a:","opts":["Nodule","Ulcer","Cavity","Polyp"],"c":0,"exp":"الـ Nodule آفة gross (تُرى بالعين المجردة)."},
+{"cat":"mcq","n":5,"q":"Tissue obtained during life by open surgery or endoscopy is called:","opts":["Autopsy","Biopsy","Necropsy","Smear"],"c":1,"exp":"الـ Biopsy = أثناء الحياة (excisional أو incisional). الـ Autopsy = بعد الوفاة."},
+{"cat":"mcq","n":6,"q":"Which of the following is NOT one of the four basic tissues of the body?","opts":["Epithelium","Connective tissue","Liver","Nervous tissue"],"c":2,"exp":"الـ Liver عضو مكوَّن من أنسجة مختلفة. الأنسجة الأساسية الأربعة هي epithelium و connective و muscle و nervous."},
+{"cat":"mcq","n":7,"q":"A neoplasm is defined as an abnormal mass of tissue whose growth:","opts":["Stops when the stimulus stops","Persists after cessation of the stimuli that evoked it","Is always malignant","Occurs only after birth"],"c":1,"exp":"يستمر نموه بعد توقف المؤثرات التي أحدثته. استمرار النمو بعد زوال المؤثر وعدم التناسق مع نمو الأنسجة الطبيعية هما ما يُعرِّفان الـ neoplasm."},
+{"cat":"mcq","n":8,"q":"Malignant tumours are classified into carcinoma and sarcoma. Carcinoma arises from:","opts":["Epithelium","Muscle only","Bone only","Nerve sheath only"],"c":0,"exp":"الـ Carcinoma = ورم epithelial خبيث، والـ sarcoma = ورم connective/mesenchymal خبيث."},
+{"cat":"mcq","n":9,"q":"Acute inflammation that contains pus is described as:","opts":["Non-suppurative","Suppurative","Granulomatous","Congenital"],"c":1,"exp":"الـ Acute inflammation قد يكون suppurative (مع صديد) أو non-suppurative (بدون صديد)."},
+{"cat":"mcq","n":10,"q":"The routine stain used to examine tissue with the light microscope is:","opts":["Gram stain","Hematoxylin and Eosin (H&E)","Ziehl-Neelsen","Sudan black"],"c":1,"exp":"في صبغة H&E: الـ hematoxylin يعطي أنوية زرقاء/بنفسجية، والـ eosin يعطي cytoplasm وردي."},
+{"cat":"mcq","n":11,"q":"Dark ground illumination is used to examine unstained living organisms such as:","opts":["Mycobacterium tuberculosis","Treponema pallidum","Amyloid","Hair"],"c":1,"exp":"الـ DGI يُستخدم للكائنات الدقيقة الحية غير المصبوغة، مثل Treponema pallidum."},
+{"cat":"mcq","n":12,"q":"Birefringent (doubly refractile) substances such as amyloid are demonstrated by:","opts":["Polarising microscope","Dark ground microscope","Scanning EM","Phase contrast only"],"c":0,"exp":"الـ Polarising microscope يُستخدم مع: amyloid، والأجسام الغريبة (foreign bodies)، والشعر."},
+{"cat":"mcq","n":13,"q":"Which type of electron microscopy gives a THREE-dimensional image of the cell surface?","opts":["TEM","SEM","Light microscopy","Polarising microscopy"],"c":1,"exp":"الـ SEM = السطح، صورة 3D. الـ TEM = الـ cytoplasm والـ organelles، صورة 2D."},
+{"cat":"mcq","n":14,"q":"For electron microscopy the tissue is fixed in 4% glutaraldehyde at:","opts":["4 C for 4 hours","37 C for 4 hours","4 C for 24 hours","60 C for 1 hour"],"c":0,"exp":"4% glutaraldehyde، عند 4 C، لمدة 4 ساعات؛ وتُقطع ultrathin sections بسمك حوالي 100 nm باستخدام diamond knives."},
+{"cat":"mcq","n":15,"q":"Immunohistochemistry (IHC) depends on the binding of:","opts":["Dyes to nuclei","Antibodies to specific antigens in tissue","Fixative to proteins","Wax to tissue"],"c":1,"exp":"الـ IHC يحدد الـ antigens (markers) باستخدام antibodies موسومة (labelled)؛ ويساعد في تشخيص الـ cancer وتحديد نوعه الفرعي."},
+{"cat":"mcq","n":16,"q":"The ideal size of a histopathology specimen to allow rapid penetration of the fixative is about:","opts":["2 x 1 x 0.5 cm","5 x 5 x 5 cm","1 x 1 x 3 cm","0.1 x 0.1 x 0.1 cm"],"c":0,"exp":"حوالي 2 x 1 x 0.5 cm."},
+{"cat":"mcq","n":17,"q":"The volume of fixative should be:","opts":["Equal to the specimen","2-3 times the specimen","15-20 times the specimen","100 times the specimen"],"c":2,"exp":"15-20 ضعف حجم العينة (وعادة لا يقل عن 10 أضعاف)."},
+{"cat":"mcq","n":18,"q":"A specimen should be sent FROZEN only in case of:","opts":["Any biopsy","Neoplasm or histochemical study","Infection control","Autopsy only"],"c":1,"exp":"التجميد (Freezing) مخصص لحالات الـ neoplasm والدراسات الـ histochemical."},
+{"cat":"mcq","n":19,"q":"Which of the following is correct when collecting a specimen?","opts":["Squeeze it to remove blood","Use a blunt knife","Include part of the lesion with adjacent normal tissue","Use a narrow-mouth bottle"],"c":2,"exp":"يجب أخذ جزء من الآفة مع النسيج الطبيعي المجاور. أخذ الآفة مع النسيج الطبيعي المجاور يساعد في التعرف على العضو. تجنب الهرس أو العصر؛ استخدم scalpel حاد؛ ووعاء واسع الفوهة."},
+{"cat":"mcq","n":20,"q":"If the patient's details on the band do NOT match the request form, the collector must:","opts":["Continue and correct later","Do not proceed with specimen collection","Ask the nurse to sign","Label the container with a pencil"],"c":1,"exp":"يجب أن تتطابق ثلاثة معرِّفات (identifiers) معتمدة تمامًا؛ وإلا لا تستكمل أخذ العينة."},
+{"cat":"mcq","n":21,"q":"Which is NOT a requirement to accept a specimen in the histopathology laboratory?","opts":["Histopathology request","Container","Fixative","Fresh blood sample"],"c":3,"exp":"المتطلبات هي: أخذ العينة (sampling)، ونموذج الطلب (request form)، والوعاء (container)، والـ fixative."},
+{"cat":"mcq","n":22,"q":"The reduction of body temperature after death is called:","opts":["Rigor mortis","Algor mortis","Livor mortis","Pallor mortis"],"c":1,"exp":"الـ Algor mortis = برودة الجسم حتى تتساوى حرارته مع حرارة الجو المحيط."},
+{"cat":"mcq","n":23,"q":"Stiffness of the limbs after death is:","opts":["Rigor mortis","Algor mortis","Livor mortis","Putrefaction"],"c":0,"exp":"Rigor (باللاتينية) تعني التيبس (stiffness)."},
+{"cat":"mcq","n":24,"q":"Settling of blood in the lower dependent parts of the body after death is:","opts":["Livor mortis","Pallor mortis","Algor mortis","Corneal opacity"],"c":0,"exp":"الـ Livor mortis = الزرقة الرمّية في الأجزاء المنخفضة (dependent lividity)."},
+{"cat":"mcq","n":25,"q":"Paleness that appears in the first 15-120 minutes after death is:","opts":["Pallor mortis","Livor mortis","Putrefaction","Rigor mortis"],"c":0,"exp":"الـ Pallor mortis هو شحوب ما بعد الوفاة."},
+{"cat":"mcq","n":26,"q":"Fixation is best defined as:","opts":["Removal of water from tissue","Preserving cells and tissues in life-like condition as far as possible","Softening of tissue","Replacing wax with xylene"],"c":1,"exp":"الـ Fixation يمنع الـ autolysis والـ putrefaction."},
+{"cat":"mcq","n":27,"q":"All of the following are principal objects of a fixative EXCEPT:","opts":["Penetrate tissue rapidly to prevent PM changes","Harden the tissue","Stop the tissue enzymatic system","Dissolve the tissue proteins"],"c":3,"exp":"الـ fixative يعمل coagulation للبروتينات ولا يذيبها."},
+{"cat":"mcq","n":28,"q":"No fixative can penetrate a tissue thicker than:","opts":["1 mm","5 mm","1 cm","5 cm"],"c":2,"exp":"لا يزيد عن 1 cm؛ وبالنسبة للأعضاء المصمتة (solid organs) تُقطع شرائح لا يزيد سمكها عن 5 mm."},
+{"cat":"mcq","n":29,"q":"How is a HOLLOW organ fixed?","opts":["Frozen immediately","Filled with fixative or packed lightly with wool soaked in fixative","Dried in air","Left in water"],"c":1,"exp":"تُملأ بالـ fixative أو تُحشى برفق بصوف مبلل بالـ fixative. الأعضاء المجوفة (Hollow organs) تُفتح أو تُملأ بالـ fixative / أو تُحشى بصوف مبلل بالـ fixative."},
+{"cat":"mcq","n":30,"q":"A LARGE specimen (e.g. lung) is fixed by:","opts":["Boiling","Injecting fixative along the vessels or bronchi","Placing in alcohol only","Wrapping in gauze"],"c":1,"exp":"حقن الـ fixative على طول الأوعية (vessels) أو الـ bronchi. التشريح (dissection) وحقن الـ fixative حتى يصل إلى كل الأجزاء."},
+{"cat":"mcq","n":31,"q":"What is the commercially available 'formalin'?","opts":["10% formaldehyde in water","Saturated (37-40%) formaldehyde gas in water","Glutaraldehyde","Picric acid"],"c":1,"exp":"غاز formaldehyde مشبع (37-40%) في الماء. محلول 40% يُعتبر 100% formalin؛ ومحلول العمل 10% = 10 ml formalin + 90 ml ماء."},
+{"cat":"mcq","n":32,"q":"Formalin fixes tissue by:","opts":["Dissolving lipids","Forming methylene bridges between protein molecules","Oxidising nuclei","Dehydrating cells"],"c":1,"exp":"يحدث polymerisation للبروتينات الخلوية من خلال methylene bridges."},
+{"cat":"mcq","n":33,"q":"Time needed to fix a 4 mm piece of tissue in formalin at room temperature is:","opts":["30 minutes","6-8 hours","3 days","2 weeks"],"c":1,"exp":"6-8 ساعات."},
+{"cat":"mcq","n":34,"q":"Which is a DISADVANTAGE of formalin?","opts":["Rapid penetration","Cheap","Causes shrinkage of collagen and is irritant to eyes and mucous membranes","Fixes lipids"],"c":2,"exp":"يسبب انكماش الـ collagen ويهيج العينين والأغشية المخاطية. كما أنه يكوّن black formalin pigment (وهو acid formaldehyde hematin) وقد يحتوي على مواد مسببة للسرطان."},
+{"cat":"mcq","n":35,"q":"The precipitate of paraformaldehyde in formalin is prevented by adding:","opts":["11-16% methanol","Acetic acid","Picric acid","Xylene"],"c":0,"exp":"الـ Methanol بنسبة 11-16%."},
+{"cat":"mcq","n":36,"q":"The special advantage of 10% neutral buffered formalin (NBF) is that it:","opts":["Is cheaper than formalin","Prevents formation of acid formalin pigment","Fixes in 1 minute","Stains tissue yellow"],"c":1,"exp":"الـ Buffer (NaH2PO4 4.0 g + Na2HPO4 anhydrous 6.5 g) يمنع تكون الـ acid formalin pigment."},
+{"cat":"mcq","n":37,"q":"Bouin's fluid is a good fixative for:","opts":["Brain only","Renal and testicular needle biopsies","Fat","Electron microscopy"],"c":1,"exp":"مناسب لعينات الـ needle biopsy من الكلى والخصية. يصبغ النسيج باللون الأصفر، وجيد للـ glycogen، لكنه يجعل النسيج صلبًا/هشًا ويسبب lysis للـ RBCs."},
+{"cat":"mcq","n":38,"q":"Which fixative gives a BLACK colour to tissue and is the best fixative for lipids?","opts":["Osmium tetroxide","Zenker's","Carnoy's","Bouin's"],"c":0,"exp":"Osmium tetroxide هو الإجابة الصحيحة. 2% osmium tetroxide: يُستخدم لأنسجة الـ CNS والـ electron microscopy."},
+{"cat":"mcq","n":39,"q":"Carnoy's fixative contains:","opts":["Ethyl alcohol, chloroform, glacial acetic acid","Picric acid, formaldehyde, acetic acid","Mercuric chloride, potassium dichromate","Formalin and buffer"],"c":0,"exp":"يتكون من Ethyl alcohol و chloroform و glacial acetic acid. جيد للـ glycogen؛ ويذيب الدهون؛ ويُستخدم لمسحات الـ cytology وعينات الـ endometrial curettings."},
+{"cat":"mcq","n":40,"q":"Zenker's fixative is a ___ fixative and the mercury pigment must be removed with ___ :","opts":["Alcoholic / xylene","Mercuric chloride / iodine","Picric acid / ammonia","Osmium / thiosulphate only"],"c":1,"exp":"هو fixative أساسه Mercuric chloride، ويُزال صبغه بالـ iodine. لإزالة الـ mercury pigment: محلول iodine -> ثم sodium thiosulphate -> ثم الغسل في ماء جارٍ."},
+{"cat":"mcq","n":41,"q":"Disadvantages of glutaraldehyde are:","opts":["Expensive and slow penetration","Stains tissue black","Causes lysis of RBCs","Very rapid and cheap"],"c":0,"exp":"من عيوبه أنه غالي الثمن وبطيء الاختراق. يُستخدم في الـ EM بتركيز 4% لمدة 4 ساعات عند 4 C."},
+{"cat":"mcq","n":42,"q":"The purpose of dehydration is:","opts":["To harden the tissue with formalin","To remove water and fixative because paraffin wax is not miscible with water","To make tissue transparent","To stain nuclei"],"c":1,"exp":"الهدف إزالة الماء والـ fixative لأن الـ paraffin wax لا يمتزج بالماء. يتم الـ Dehydration بتركيزات كحول تصاعدية (70% -> 90-95% -> 100%)."},
+{"cat":"mcq","n":43,"q":"Placing the tissue directly in 100% alcohol causes:","opts":["Swelling","Shrinkage due to rapid removal of water","Fading of stain","Nothing"],"c":1,"exp":"يحدث انكماش بسبب الإزالة السريعة للماء. الأنسجة الرقيقة (delicate) تحتاج إلى dehydration تدريجي."},
+{"cat":"mcq","n":44,"q":"The volume of dehydrating agent should be at least ___ the tissue size:","opts":["Equal to","10 times","200 times","Half of"],"c":1,"exp":"10 أضعاف حجم النسيج."},
+{"cat":"mcq","n":45,"q":"The most commonly used dehydrating agent is:","opts":["Acetone","Ethyl alcohol","Methanol","Butyl alcohol"],"c":1,"exp":"البدائل: methyl alcohol و isopropyl alcohol و acetone."},
+{"cat":"mcq","n":46,"q":"The most commonly used clearing agent is:","opts":["Benzene","Chloroform","Xylene","Cedar wood oil"],"c":2,"exp":"الـ Benzene مسرطن، والـ chloroform سام، والـ cedar wood oil غالي الثمن ولزج."},
+{"cat":"mcq","n":47,"q":"Clearing is the process in which:","opts":["Alcohol is replaced by a fluid in which wax is soluble and the tissue becomes transparent","Wax is removed from the tissue","Fixative is added","Water is added"],"c":0,"exp":"يُستبدل الكحول بسائل يذوب فيه الشمع ويصبح النسيج شفافًا. الـ clearing المعتاد في xylene: 20 + 20 + 45 دقيقة لنسيج سمكه 4 mm."},
+{"cat":"mcq","n":48,"q":"Impregnation with paraffin wax takes place in an oven at:","opts":["37 C","56-60 C","100 C","80-90 C"],"c":1,"exp":"تعتمد على درجة انصهار الشمع (melting point)."},
+{"cat":"mcq","n":49,"q":"If the paraffin bath is 5 C above the melting point of the wax, the tissue will:","opts":["Be perfectly fixed","Show shrinkage and hardening","Become transparent","Become soft"],"c":1,"exp":"يلزم فحص درجة الحرارة بصورة متكررة."},
+{"cat":"mcq","n":50,"q":"In wax impregnation the amount of wax should be ___ the tissue volume and the tissue is submitted to ___ changes:","opts":["25-50 times / 3","5 times / 1","100 times / 10","2 times / 2"],"c":0,"exp":"حرارة حمام الشمع تكون أعلى من melting point الشمع بـ 2-3 C."},
+{"cat":"mcq","n":51,"q":"Vacuum embedding is particularly recommended for:","opts":["Fatty tissue","Urgent biopsies, dense/hard tissue (brain, bone), lung and spleen","Cytology smears","Electron microscopy"],"c":1,"exp":"يُنصح به للـ urgent biopsies، والأنسجة الكثيفة/الصلبة (brain و bone)، والرئة (lung) والطحال (spleen). يزيل فقاعات الهواء ومادة الـ clearing، ويقلل الوقت بنسبة 25-75%، ويتجنب التسخين الزائد."},
+{"cat":"mcq","n":52,"q":"The open type automatic tissue processor needs about:","opts":["1 hour","16-22 hours","3 days","5 minutes"],"c":1,"exp":"يحتوي على 12-16 jars؛ ويتحرك النسيج بآلية hydraulic؛ مع 2-3 تغييرات للشمع."},
+{"cat":"mcq","n":53,"q":"Double embedding uses:","opts":["Nitrocellulose followed by paraffin wax","Paraffin followed by formalin","Agar followed by alcohol","Resin only"],"c":0,"exp":"مفيد للعظم (bone) والمخ (brain) والعضلات (muscle)."},
+{"cat":"mcq","n":54,"q":"An ideal embedding medium should have a melting point below:","opts":["25 C","65 C","100 C","150 C"],"c":1,"exp":"حتى لا يتلف النسيج بالحرارة؛ ويجب أن يتصلب الوسط في درجة حرارة الغرفة."},
+{"cat":"mcq","n":55,"q":"The most commonly used microtome for routine histopathology is:","opts":["Rotary (Minot)","Sliding","Saw","Laser"],"c":0,"exp":"حامل الـ block يتحرك لأعلى ولأسفل، والسكين مثبتة أفقيًا؛ ويمكن أخذ serial sections."},
+{"cat":"mcq","n":56,"q":"In the SLIDING microtome:","opts":["The block is fixed and the knife moves","The knife is fixed and the block moves","Both are fixed","Cutting is done by laser"],"c":0,"exp":"في الـ Rotary = السكين ثابتة؛ وفي الـ sliding = الـ block ثابت."},
+{"cat":"mcq","n":57,"q":"Which microtome is used for hard materials such as teeth and bones?","opts":["Saw microtome","Rotary microtome","Cryomicrotome","Ultramicrotome"],"c":0,"exp":"يمكن أيضًا استخدام الـ Laser microtome للمواد الصلبة جدًا."},
+{"cat":"mcq","n":58,"q":"The ultramicrotome uses a ___ knife and prepares sections for ___ :","opts":["Steel / light microscope","Diamond / transmission electron microscope","Glass / H&E","Disposable / frozen sections"],"c":1,"exp":"يُستخدم لعمل semi-thin و ultrathin sections."},
+{"cat":"mcq","n":59,"q":"Traditional steel microtome knives are sharpened by:","opts":["Honing then stropping","Heating","Washing in xylene","Freezing"],"c":0,"exp":"السكاكين أحادية الاستخدام (Disposable blades) لا تحتاج إلى honing ولا stropping لكنها غالية."},
+{"cat":"mcq","n":60,"q":"Routine paraffin section thickness is:","opts":["0.1 micron","4-6 microns","50 microns","1 mm"],"c":1,"exp":"يتم الـ Trimming عند حوالي 15 microns."},
+{"cat":"mcq","n":61,"q":"Which is correct about the water bath?","opts":["Temperature 4-6 C below the melting point of wax (about 45 C for 56 C wax)","Temperature must be 100 C","Used to melt the block","Must contain acid"],"c":0,"exp":"درجة حرارته أقل من melting point الشمع بـ 4-6 C (حوالي 45 C لشمع 56 C). يُستخدم لفرد الشريط (ribbon)؛ والطلاء الداخلي الأسود يساعد على رؤية التجعدات (creases)."},
+{"cat":"mcq","n":62,"q":"A section adhesive is specially required for:","opts":["Liver","Brain, spinal cord, blood clot and decalcified tissues","Skin only","All routine H&E sections"],"c":1,"exp":"مطلوب خصوصًا للـ brain والـ spinal cord والـ blood clot والأنسجة الـ decalcified. يُستخدم أيضًا في طرق الـ alkaline histochemical وللأنسجة المشبعة بـ ester-wax."},
+{"cat":"mcq","n":63,"q":"Mayer's albumin is prepared from:","opts":["Egg albumin 50 ml + glycerol 50 ml + sodium salicylate + thymol","Gelatin + agar","Formalin + methanol","Xylene + alcohol"],"c":0,"exp":"يتكون من egg albumin 50 ml + glycerol 50 ml + sodium salicylate + thymol. هو أشهر مادة لاصقة (adhesive) في الاستخدام الروتيني."},
+{"cat":"mcq","n":64,"q":"Sections on slides are dried in an incubator at:","opts":["60 C for 20-60 minutes","10 C for 1 hour","37 C for 5 minutes","100 C for 3 hours"],"c":0,"exp":"أعلى من melting point الشمع بحوالي 5-6 C؛ والتسخين الزائد أفضل من التسخين الناقص."},
+{"cat":"mcq","n":65,"q":"Tears or scratches across the section and splitting of the ribbon are caused by:","opts":["Jagged knife edge or dirt/hair on the knife","Too thin sections","Over-fixation","Cold water bath"],"c":0,"exp":"السبب: حافة سكين مشرشرة أو وجود أوساخ/شعر على السكين. العلاج: سنّ أو تنظيف السكين."},
+{"cat":"mcq","n":66,"q":"Holes in the section are caused by:","opts":["Air bubbles in tissue or wax","Blunt knife","Thin sections","Wrong stain"],"c":0,"exp":"السبب: فقاعات هواء في النسيج أو الشمع. العلاج: إعادة الـ embedding / إزالة المادة الصلبة / إعادة المعالجة (reprocess)."},
+{"cat":"mcq","n":67,"q":"Cracks across the section parallel to the knife are caused by:","opts":["A blunt knife, too small knife tilt, block too hard","Air bubbles","Insufficient fixation","Cold block"],"c":0,"exp":"السبب: سكين غير حاد (blunt)، أو زاوية ميل صغيرة جدًا، أو block صلب جدًا. العلاج: سنّ السكين، وضبط زاوية الميل (tilt)، وتدفئة الـ block أو إعادة الـ embedding في شمع طري."},
+{"cat":"mcq","n":68,"q":"Tissue shrunken away from the wax indicates:","opts":["Insufficient dehydration","Insufficient fixation","Blunt knife","Thick section"],"c":0,"exp":"يدل على dehydration غير كافٍ. العلاج: إعادة المعالجة (reprocess). النسيج الطري جدًا = fixation غير كافٍ؛ والتفتت = infiltration غير كافٍ."},
+{"cat":"mcq","n":69,"q":"Hematoxylin is best described as:","opts":["A synthetic acidic dye","A natural basic dye used as nuclear stain, needing a mordant","A fat stain","A fixative"],"c":1,"exp":"هو natural basic dye يُستخدم كصبغة للأنوية ويحتاج إلى mordant. مشتق من شجرة logwood (المكسيك)؛ وهو صبغة ضعيفة."},
+{"cat":"mcq","n":70,"q":"Acidic dyes (e.g. Eosin Y) mainly stain:","opts":["Nuclei","Cytoplasm, collagen, muscle fibres and RBCs","Mucin only","Fat only"],"c":1,"exp":"الصبغات الـ Acidic هي anionic؛ والصبغات الـ basic هي cationic وتصبغ الأنوية والـ basophilic granules."},
+{"cat":"mcq","n":71,"q":"The first step of routine staining is:","opts":["Mounting","Deparaffinization with xylene","Dehydration","Eosin"],"c":1,"exp":"بعدها hydration، ثم (إزالة الـ mercury pigment)، ثم staining، ثم dehydration و clearing، ثم mounting."},
+{"cat":"mcq","n":72,"q":"Hydration before staining is done by:","opts":["Ascending alcohols","Graded alcohols from higher to lower concentration down to water","Xylene","Formalin"],"c":1,"exp":"Absolute alcohol -> 90% -> 70% -> distilled water."},
+{"cat":"mcq","n":73,"q":"During mounting, if many air bubbles are present you should:","opts":["Press the coverslip firmly","Return the slide to xylol to remove the coverslip and remount","Pull the coverslip off with forceps","Leave it"],"c":1,"exp":"لا تسحب أو تضغط على الـ coverslip أبدًا؛ والتدفئة الخفيفة تساعد الفقاعات الصغيرة على الخروج."}
+];
+
+const KEY='pathology-quiz-v1',$=id=>document.getElementById(id);
+let S=null,timer;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.order?s:null}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const clearSave=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+const right=i=>S.ans[i]===ALL[i].c;
+const done=()=>S.order.filter(i=>i in S.ans).length;
+const time=()=>Math.floor(S.sec/60)+':'+String(S.sec%60).padStart(2,'0');
+function begin(ids){
+ S={order:$('shQ').checked?shuffle([...ids]):[...ids],opts:{},ans:{},sec:0,end:false};
+ S.order.forEach(i=>{const o=ALL[i].opts.map((_,k)=>k);S.opts[i]=$('shO').checked?shuffle(o):o});
+ save();render();
+}
+function render(){
+ $('start').style.display='none';$('quiz').style.display='block';$('bar').hidden=false;
+ $('res').style.display='none';$('sub').style.display='';$('un').innerHTML='';
+ $('cards').innerHTML='';S.order.forEach((i,p)=>{const d=document.createElement('div');d.className='q';d.id='q'+i;$('cards').appendChild(d);draw(i,p)});
+ stats();clearInterval(timer);
+ if(S.end)results();else timer=setInterval(()=>{S.sec++;$('sT').textContent='⏱ '+time();save()},1000);
+ scrollTo(0,0);
+}
+function draw(i,p){
+ const q=ALL[i],el=$('q'+i),a=S.ans[i],has=a!==undefined;
+ el.className='q'+(has?(right(i)?' ok':' no'):'');
+ el.innerHTML=`<span class="num">${p+1}</span><p class="qt">${q.q}</p>`+S.opts[i].map((k,n)=>`<button class="opt ${has&&k===q.c?'ok':has&&k===a?'no':''}" data-i="${i}" data-k="${k}"><b>${'ABCD'[n]}</b><span>${q.opts[k]}</span></button>`).join('')+(has?`<div class="fb" dir="rtl">${right(i)?'✅ إجابة صحيحة':'❌ إجابة خاطئة'}<br>${q.exp}</div>`:'');
+}
+function stats(){
+ const d=done(),c=S.order.filter(right).length,n=S.order.length;
+ $('sN').textContent=d+'/'+n;$('sC').textContent='✅ '+c;$('sW').textContent='❌ '+(d-c);
+ $('sP').textContent='📊 '+(d?Math.round(c/d*100):0)+'%';$('sT').textContent='⏱ '+time();
+ $('fill').style.width=d/n*100+'%';$('subB').classList.toggle('locked',d<n);
+}
+function results(){
+ clearInterval(timer);S.end=true;save();
+ const n=S.order.length,c=S.order.filter(right).length,pc=Math.round(c/n*100),wrong=S.order.filter(i=>!right(i));
+ $('sub').style.display='none';const r=$('res');r.style.display='block';
+ r.innerHTML=`<h2>النتيجة</h2><div class="ring" style="background:conic-gradient(var(--teal) ${pc}%,#e2e8f0 0)"><div class="big">${pc}%</div></div><p dir="rtl">✅ ${c} صح — ❌ ${n-c} غلط — ⏱ ${time()}</p><button class="btn" id="again">إعادة الاختبار</button>${wrong.length?'<button class="btn red" id="redo">أعد الأسئلة الغلط فقط</button>':''}<button class="btn gray" id="home2">الرئيسية</button>`+wrong.map(i=>`<div class="rev no"><b>${S.order.indexOf(i)+1}. ${ALL[i].q}</b><br>Your answer: ${ALL[i].opts[S.ans[i]]}<br>✔ ${ALL[i].opts[ALL[i].c]}<div dir="rtl">${ALL[i].exp}</div></div>`).join('');
+ $('again').onclick=()=>begin([...S.order].sort((a,b)=>a-b));
+ if(wrong.length)$('redo').onclick=()=>begin([...wrong].sort((a,b)=>a-b));
+ $('home2').onclick=()=>{clearSave();home()};
+}
+function home(){
+ clearInterval(timer);$('quiz').style.display='none';$('bar').hidden=true;$('start').style.display='';
+ const s=load();$('resume').innerHTML=s&&!s.end?'<button class="btn red" id="resB">استكمال الاختبار السابق</button><br>':'';
+ if($('resB'))$('resB').onclick=()=>{S=s;render()};
+}
+const go=i=>$('q'+i).scrollIntoView({behavior:'smooth'});
+$('cards').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;if(i in S.ans||S.end)return;S.ans[i]=+b.dataset.k;save();draw(i,S.order.indexOf(i));stats();if(done()===S.order.length)$('un').innerHTML=''};
+$('subB').onclick=()=>{const u=S.order.filter(i=>!(i in S.ans));if(!u.length){results();$('res').scrollIntoView();return}
+ $('un').innerHTML=`<p>لسه فيه ${u.length} سؤال من غير إجابة:</p>`+u.map(i=>`<button class="chip" data-i="${i}">${S.order.indexOf(i)+1}</button>`).join('')};
+$('un').onclick=e=>{if(e.target.dataset.i)go(e.target.dataset.i)};
+$('mapB').onclick=()=>{$('sheet').innerHTML=S.order.map((i,p)=>`<button class="cell ${i in S.ans?(right(i)?'ok':'no'):''}" data-i="${i}">${p+1}</button>`).join('');$('map').style.display='flex'};
+$('map').onclick=e=>{const i=e.target.dataset.i;if(i)go(i);if(i||e.target.id==='map')$('map').style.display='none'};
+$('homeB').onclick=home;
+$('startB').onclick=()=>begin(ALL.map((_,i)=>i));
+$('count').textContent=ALL.length;
+home();
+</script>
+</body>
+</html>
